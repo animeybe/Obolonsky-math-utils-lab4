@@ -18,3 +18,10 @@ def test_empty_mean_raises():
 def test_empty_variance_raises():
     with pytest.raises(ValueError):
         variance([])
+        
+def test_mean_negative_numbers():
+    assert mean([-5, -3, -1]) == -3
+
+
+def test_variance_decimal_numbers():
+    assert variance([0.5, 1.5, 2.5]) == pytest.approx(2 / 3)
